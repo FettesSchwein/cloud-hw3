@@ -1,0 +1,22 @@
+weCloud:
+  imageRegistry:
+    gcp: "us-east1-docker.pkg.dev/gcp-docker-kubernetes-486615" # TODO: Specify your GCP Artifact Registry
+
+profile:
+  # TODO: Specify values used in deployment.yaml
+  releaseName: "spring-profile"
+  replicaCount: 3
+  repository: "profile-service-repo"  
+  image: "profile-service" 
+  tag: "1.0.1"  
+  # TODO: Specify values used in service.yaml
+  service:
+    type: "LoadBalancer"
+    port: 80
+    targetPort: 8080
+  # TODO: Specify values for MySQL environment variables
+  mysql:
+    host: "mysql-profile.default.svc.cluster.local"
+    user: "myuser"
+    password: "MyUserPass456"
+    port: "3306"
